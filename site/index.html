@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picked_ash</title>
+<meta name="description" content="picked_ash 的个人主页。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="打开菜单">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M4 7.5h16M4 12h12M4 16.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切换深浅色">
+    <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6 8.6 8.6 0 1 0 20.4 14.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ============ 01 首页：只有个人信息 ============ -->
+  <section class="view view--home" id="view-home" data-view="home" aria-label="个人信息">
+    <div class="cover">
+
+      <div class="view__top">
+        <button class="chip-btn" type="button" data-goto-index aria-controls="index">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>索引</span>
+        </button>
+        <span class="mono tag">01 / PERSONAL</span>
+      </div>
+
+      <div class="cover__body">
+        <div class="cover__main">
+          <p class="mono cover__eyebrow" data-anim>个人主页 · 2026</p>
+          <h1 class="cover__name" data-anim>picked_ash</h1>
+          <ul class="pills" data-anim aria-label="基本信息">
+            <li class="pill"><b>19</b><span>岁</span></li>
+            <li class="pill">郑州大学</li>
+            <li class="pill">郑州</li>
+          </ul>
+          <figure class="cover__quote" data-anim>
+            <blockquote>「人生如逆旅，我亦是行人。」</blockquote>
+            <figcaption class="mono">苏轼</figcaption>
+          </figure>
+          <ul class="contacts" id="coverContacts" data-anim aria-label="联系方式"></ul>
+        </div>
+
+        <div class="cover__figure" data-anim>
+          <div class="rings">
+            <span class="rings__r rings__r--a" aria-hidden="true"></span>
+            <span class="rings__r rings__r--b" aria-hidden="true"></span>
+            <span class="rings__r rings__r--c" aria-hidden="true"></span>
+            <span class="rings__dot rings__dot--a" aria-hidden="true"></span>
+            <span class="rings__dot rings__dot--b" aria-hidden="true"></span>
+            <img class="rings__img" src="assets/avatar.jpg" width="360" height="360" alt="picked_ash 的头像：粉发角色的半身插画">
+          </div>
+          <p class="mono rings__cap">PICKED_ASH / 001</p>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#index" data-goto-index>
+        <span class="mono">向下滑</span>
+        <span class="scroll-hint__line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 02 技能展示 ============ -->
+  <section class="view" id="view-skills" data-view="skills" hidden aria-label="技能展示">
+    <div class="page">
+      <div class="view__top">
+        <button class="chip-btn" type="button" data-goto-index aria-controls="index">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>索引</span>
+        </button>
+        <span class="mono tag">02 / SKILLS</span>
+      </div>
+
+      <div class="page__head">
+        <span class="ghost" aria-hidden="true">SKILLS</span>
+        <h1 class="page__title" data-anim>技能</h1>
+        <p class="page__lead" data-anim>会…会吗？</p>
+      </div>
+
+      <ul class="skills" id="skillList"></ul>
+
+      <div class="tools">
+        <p class="mono tools__label">常用</p>
+        <ul class="chips" data-anim>
+          <li class="chip">VS Code</li>
+          <li class="chip">DevTools</li>
+          <li class="chip">Live Server</li>
+          <li class="chip">Git</li>
+          <li class="chip">Arduino IDE</li>
+          <li class="chip">Figma（看图）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 项目展示 ============ -->
+  <section class="view" id="view-projects" data-view="projects" hidden aria-label="项目展示">
+    <div class="page">
+      <div class="view__top">
+        <button class="chip-btn" type="button" data-goto-index aria-controls="index">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>索引</span>
+        </button>
+        <span class="mono tag">03 / PROJECTS</span>
+      </div>
+
+      <div class="page__head">
+        <span class="ghost" aria-hidden="true">PROJECTS</span>
+        <h1 class="page__title" data-anim>项目</h1>
+        <p class="page__lead" data-anim>四个，两个分类。带「演示」标记的是虚构内容。</p>
+      </div>
+
+      <div class="filters-wrap">
+        <div class="filters" id="filters" role="group" aria-label="按分类筛选"></div>
+        <p class="counter" id="counter" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 04 正在沉迷于… ============ -->
+  <section class="view" id="view-now" data-view="now" hidden aria-label="正在沉迷于">
+    <div class="page">
+      <div class="view__top">
+        <button class="chip-btn" type="button" data-goto-index aria-controls="index">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>索引</span>
+        </button>
+        <span class="mono tag">04 / CURRENTLY INTO</span>
+      </div>
+
+      <div class="page__head">
+        <span class="ghost" aria-hidden="true">INTO</span>
+        <h1 class="page__title" data-anim>正在沉迷于…</h1>
+        <p class="page__lead" data-anim>这一栏过一阵会变。</p>
+      </div>
+
+      <ul class="now" id="nowList"></ul>
+
+      <div class="extend">
+        <p class="mono extend__label">扩展接口</p>
+        <p>往 <code>js/data.js</code> 的 <code>now</code> 数组里加一条，这个页面和首页缩略都会多一个。</p>
+        <pre><code>{ title: "新条目", kind: "分类", note: "一句话" }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 更多（留白） ============ -->
+  <section class="view" id="view-more" data-view="more" hidden aria-label="更多">
+    <div class="page page--blank">
+      <div class="view__top">
+        <button class="chip-btn" type="button" data-goto-index aria-controls="index">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>索引</span>
+        </button>
+        <span class="mono tag">05 / MORE</span>
+      </div>
+
+      <div class="blank">
+        <span class="ghost" aria-hidden="true">MORE</span>
+        <h1 class="page__title" data-anim>这里什么都没有</h1>
+        <p class="page__lead" data-anim>不是题目要求的页面，就先空着。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 索引：滑下去就是菜单 ============ -->
+  <section class="index" id="index" aria-label="索引菜单">
+    <div class="index__head">
+      <span class="mono">索引 / INDEX</span>
+      <span class="mono" id="indexCount">05</span>
+    </div>
+    <nav aria-label="页面索引">
+      <ul class="index__list" id="indexList"></ul>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="mono">picked_ash</span>
+  <span class="mono">原生 HTML / CSS / JS</span>
+</footer>
+
+<!-- 抽屉菜单 -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__scrim" data-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="菜单">
+    <div class="drawer__top">
+      <span class="mono">MENU</span>
+      <button class="icon-btn" type="button" data-close aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer__nav" id="drawerNav" aria-label="站点导航"></nav>
+    <div class="drawer__foot">
+      <button class="drawer__theme" type="button" id="themeBtnDrawer">
+        <span>主题</span><span class="mono" data-theme-word>浅色</span>
+      </button>
+      <a class="mono" href="tel:19138180067">191-3818-0067</a>
+    </div>
+  </aside>
+</div>
+
+<!-- 点击索引后展开铺满整页的色块 -->
+<div class="wipe" id="wipe" aria-hidden="true"><span class="wipe__word" id="wipeWord"></span></div>
+
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
