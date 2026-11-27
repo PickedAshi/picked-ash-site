@@ -252,6 +252,41 @@
     if (counter) counter.textContent = shown.length + " / " + D.projects.length;
   }
 
+  /* 分类写进地址：/#/projects?cat=AI智能，刷新和分享都能还原。非法值一律退回「全部」。 */
+  function catFromHash() {
+    var m = /[?&]cat=([^&]*)/.exec(window.location.hash);
+    if (!m) return "全部";
+    var raw;
+    try { raw = decodeURIComponent(m[1]); } catch (e) { return "全部"; }
+    return CATS.indexOf(raw) !== -1 ? raw : "全部";
+  }
+
+  function markFilters() {
+    if (!filters) return;
+    $$(".filter", filters).forEach(function (b) {
+      b.setAttribute("aria-pressed", b.textContent === activeCat ? "true" : "false");
+    });
+  }
+
+  /* updateUrl 为真时把当前分类写回 hash；用 replaceState 不新增历史记录，也不触发 hashchange */
+  function setCat(cat, updateUrl) {
+    activeCat = CATS.indexOf(cat) !== -1 ? cat : "全部";
+    markFilters();
+    paintProjects();
+    if (!updateUrl) return;
+    var next = activeCat === "全部"
+      ? "#/projects"
+      : "#/projects?cat=" + encodeURIComponent(activeCat);
+    if (window.location.hash === next) return;
+    try {
+      if (window.history && window.history.replaceState) window.history.replaceState(null, "", next);
+      else window.location.hash = next;
+    } catch (e) {
+      /* 个别环境（如 file:// 的某些浏览器）不允许 replaceState，退回普通跳转 */
+      window.location.hash = next;
+    }
+  }
+
   if (filters) {
     ["全部"].concat(CATS).forEach(function (cat) {
       filters.appendChild(
@@ -260,19 +295,13 @@
           type: "button",
           "aria-pressed": cat === activeCat ? "true" : "false",
           text: cat,
-          onclick: function () {
-            activeCat = cat;
-            $$(".filter", filters).forEach(function (b) {
-              b.setAttribute("aria-pressed", b.textContent === cat ? "true" : "false");
-            });
-            paintProjects();
-          }
+          onclick: function () { setCat(cat, true); }
         })
       );
     });
   }
 
-  paintProjects();
+  setCat(catFromHash(), false);
 
   /* ---------- 路由 ---------- */
 
@@ -324,6 +353,8 @@
 
   window.addEventListener("hashchange", function () {
     showView(keyFromHash(), true);
+    /* 前进/后退或从别的页跳回项目页时，分类跟着地址走 */
+    setCat(catFromHash(), false);
   });
 
   /* ---------- 滑到索引 ---------- */
