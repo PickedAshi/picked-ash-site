@@ -1,0 +1,37 @@
+# 依赖目录（本项目没有依赖，保留规则防止以后误提交）
+node_modules/
+.pnpm-store/
+vendor/
+
+# 构建输出
+dist/
+build/
+out/
+*.min.js
+*.map
+
+# 本地配置与密钥（绝不提交）
+.env
+.env.*
+*.local
+config.local.*
+secrets.*
+*.pem
+*.key
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志、缓存与临时文件
+*.log
+npm-debug.log*
+__pycache__/
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
