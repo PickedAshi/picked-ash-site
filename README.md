@@ -17,7 +17,9 @@ picked-ash-site/
 │  ├─ css/style.css         # 主题变量、封面、索引、卡片、抽屉、动画
 │  ├─ js/data.js            # 个人信息 / 技能 / 项目数据（与展示逻辑分离）
 │  ├─ js/main.js            # 主题、路由、渲染、筛选、索引动画、抽屉
+│  ├─ picked_ash-单文件.html # 手机直开的单文件版（生成物，见下）
 │  └─ assets/               # 头像与三张项目配图
+├─ tools/                   # build-single-file.py：把 site/ 打包成单文件
 ├─ docs/                    # 需求、Git 说明、AI 协作记录、验收与测试记录
 └─ screenshots/             # 360px / 1280px 页面截图
 ```
@@ -50,6 +52,18 @@ Windows 下 `python -m http.server 8080` 同理。端口被占就换 8081。
 ### 方式二：直接双击
 
 双击 `site/index.html` 用浏览器打开即可。`file://` 下浏览器会禁用 `localStorage`，主题仍可切换，只是刷新后不记忆；控制台不会有未捕获异常。
+
+## 单文件版
+
+`site/picked_ash-单文件.html` 把 CSS、JS 和四张图片全部内联，打开时没有任何外部请求，适合发到手机、在微信/文件管理器里直接预览。功能和 `site/index.html` 完全一致。
+
+改完源码后重新生成：
+
+```bash
+python3 tools/build-single-file.py
+```
+
+脚本会检查有没有漏掉的外部引用，输出文件大小。
 
 ## 验收要点
 
