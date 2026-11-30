@@ -68,6 +68,8 @@
   function applyTheme(next, persist) {
     theme = next;
     document.documentElement.setAttribute("data-theme", next);
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#060b13" : "#f1f9ff");
     if (themeBtn) themeBtn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
     $$("[data-theme-word]").forEach(function (n) { n.textContent = next === "dark" ? "深色" : "浅色"; });
     if (persist) saveTheme(next);

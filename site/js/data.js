@@ -11,7 +11,7 @@ window.SITE_DATA = {
 
   contacts: [
     { label: "电话", value: "191-3818-0067", href: "tel:19138180067" },
-    { label: "GitHub", value: "@PickedAshi", href: "https://github.com/PickedAshi" },
+    { label: "项目地址", value: "@PickedAshi", href: "https://github.com/PickedAshi" },
     { label: "作品", value: "b23.tv/ZLmt6m4", href: "https://b23.tv/ZLmt6m4" }
   ],
 

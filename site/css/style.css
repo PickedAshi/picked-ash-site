@@ -181,6 +181,17 @@ pre code { background: none; padding: 0; color: var(--ink-2); }
 [data-theme="dark"] .theme-btn .i-sun { opacity: 0; transform: rotate(35deg) scale(0.7); }
 [data-theme="dark"] .theme-btn .i-moon { opacity: 1; transform: none; }
 
+/* 禁用 JS 时的提示条 */
+.noscript {
+  margin: 0;
+  padding: 10px 20px;
+  font: 500 13px/1.6 var(--sans);
+  text-align: center;
+  color: #6b4b00;
+  background: #fff3c4;
+  border-bottom: 1px solid #e6c86a;
+}
+
 /* ---------------- 通用小块 ---------------- */
 
 .chip-btn {
